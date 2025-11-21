@@ -1,0 +1,9 @@
+[
+    {
+        "pgm_name": "ZFIN_MIG_COMPLEX",
+        "inc_name": "ZFINI_COMPLEX",
+        "type": "PROG",
+        "name": "MAIN",
+        "code": "DATA lv_acc TYPE char20.\nDATA lv_flag TYPE c.\nDATA lv_text TYPE string.\n\nCALL TRANSACTION 'FS01'.\nCALL TRANSACTION \"FS02\".\nCALL TRANSACTION F05N.\n\nWRITE: 'Calling obsolete', 'F05N'.\nWRITE: 'CK11 is old', 'CK11'.\n\nSUBMIT FS01 VIA SELECTION-SCREEN AND RETURN.\nSUBMIT F05N AND RETURN.\nSUBMIT CK41.\nSUBMIT RFFOD__L.\nSUBMIT RAGITT01.\n\nlv_text = 'CJR4'.\nlv_text = 'CJR6'.\n\nCALL TRANSACTION\n  'KB31'\n  AND SKIP FIRST SCREEN.\n\nIF lv_flag = abap_true.\n  CALL TRANSACTION 'CJR4'.\n  CALL TRANSACTION 'KE21'.\nENDIF.\n\nPERFORM validate USING 'KP06'.\nPERFORM validate USING 'KPF7'.\n\nlv_acc = 'FA39'.\nlv_acc = 'KB33'.\n\nWRITE: 'Nested ', 'CPII'.\nWRITE: 'FIN', 'S_PCO_36000219'.\n\nWRITE 'End'.\nSELECT * FROM MARA INTO TABLE @DATA(lt_mara).\na = 10.\nb = 20.\nWRITE a + b.\n"
+    }
+]
